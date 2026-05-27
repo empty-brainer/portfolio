@@ -15,5 +15,5 @@ Personal portfolio website built with HTML, CSS, and JavaScript — no framework
 ```
 .
 ├── index.html   # entire site
-└── pfp.jpg      # avatar image
+└── pfp.jpg      
 ```
