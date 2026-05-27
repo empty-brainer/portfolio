@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priyanshu Sharma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ── TOKENS ─────────────────────────────────────── */
+    :root {
+      --bg: #f7f5f2;
+      --bg-alt: #f0ede8;
+      --ink: #1a1916;
+      --ink-2: #4a4742;
+      --ink-3: #8a8580;
+      --rule: #dbd8d2;
+      --accent: #1d3557;
+      /* navy */
+      --accent-lt: #e8edf3;
+      --tag-bg: #eceae6;
+      --tag-ink: #4a4742;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --rad: 3px;
+      --tr: 0.18s ease;
+    }
+
+    /* ── RESET ──────────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ── LAYOUT ─────────────────────────────────────── */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ── NAV ────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(247, 245, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 40px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      letter-spacing: 0.04em;
+      transition: color var(--tr);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ── HERO ───────────────────────────────────────── */
+    #hero {
+      padding-top: 60px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 80px;
+      align-items: center;
+      padding: 80px 0;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 4.5vw, 4rem);
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 24px;
+      font-weight: 400;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-bio {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--ink-2);
+      max-width: 520px;
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 11px 22px;
+      border-radius: var(--rad);
+      transition: background var(--tr), transform var(--tr);
+    }
+
+    .btn-solid:hover {
+      background: #162840;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--rule);
+      color: var(--ink-2);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 10px 20px;
+      border-radius: var(--rad);
+      transition: border-color var(--tr), color var(--tr);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Avatar card */
+    .hero-card {
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .avatar-img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+    }
+
+    .hero-card-body {
+      padding: 22px 24px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .hcb-name {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .hcb-role {
+      font-size: 0.78rem;
+      color: var(--ink-3);
+      margin-bottom: 16px;
+      font-weight: 400;
+    }
+
+    .hcb-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .hcb-stat {
+      background: var(--bg-alt);
+      border-radius: var(--rad);
+      padding: 10px 12px;
+    }
+
+    .hcb-stat-num {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+
+    .hcb-stat-label {
+      font-size: 0.68rem;
+      color: var(--ink-3);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* ── SECTION SHARED ─────────────────────────────── */
+    .section {
+      padding: 88px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+
+    .sec-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    /* ── PROJECTS ───────────────────────────────────── */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .proj {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 48px;
+      padding: 40px 0;
+      border-top: 1px solid var(--rule);
+      transition: background var(--tr);
+    }
+
+    .proj:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .proj-num {
+      font-family: var(--serif);
+      font-size: 0.85rem;
+      color: var(--ink-3);
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .proj-title {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .proj-desc {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--ink-2);
+      font-weight: 300;
+      margin-bottom: 18px;
+    }
+
+    .proj-points {
+      margin-bottom: 20px;
+    }
+
+    .proj-points li {
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      line-height: 1.65;
+      padding: 4px 0 4px 16px;
+      position: relative;
+    }
+
+    .proj-points li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--ink-3);
+      font-size: 0.75rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      background: var(--tag-bg);
+      color: var(--tag-ink);
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    .proj-aside {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 16px;
+      padding-top: 36px;
+    }
+
+    .proj-aside-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 4px;
+    }
+
+    .proj-highlight {
+      background: var(--accent-lt);
+      border-left: 3px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 var(--rad) var(--rad) 0;
+    }
+
+    .proj-highlight p {
+      font-size: 0.8rem;
+      color: var(--accent);
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    /* ── SKILLS ─────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      border-radius: var(--rad);
+      overflow: hidden;
+    }
+
+    .skill-cell {
+      background: #fff;
+      padding: 28px 30px;
+    }
+
+    .skill-cell-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 14px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--ink-2);
+      font-weight: 400;
+    }
+
+    .skill-item::before {
+      content: '';
+      display: block;
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── EDUCATION ──────────────────────────────────── */
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .edu-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 40px;
+      padding: 28px 0;
+      border-top: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .edu-row:first-child {
+      border-top: none;
+    }
+
+    .edu-year {
+      font-size: 0.78rem;
+      color: var(--ink-3);
+      font-weight: 400;
+      padding-top: 3px;
+    }
+
+    .edu-school {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .edu-degree {
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      margin-bottom: 10px;
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    .edu-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-lt);
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+
+    /* ── ACHIEVEMENTS ───────────────────────────────── */
+    .ach-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px 60px;
+    }
+
+    .ach-group-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .ach-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .ach-item:last-child {
+      border-bottom: none;
+    }
+
+    .ach-medal {
+      font-size: 1rem;
+      flex-shrink: 0;
+      line-height: 1.4;
+    }
+
+    .ach-text {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+
+    .ach-text strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* ── CONTACT ────────────────────────────────────── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-left h2 {
+      margin-bottom: 18px;
+    }
+
+    .contact-left p {
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      line-height: 1.75;
+      font-weight: 300;
+      margin-bottom: 28px;
+    }
+
+    .contact-right {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+      transition: color var(--tr);
+      color: var(--ink-2);
+    }
+
+    .contact-row:first-child {
+      border-top: 1px solid var(--rule);
+    }
+
+    .contact-row:hover {
+      color: var(--accent);
+    }
+
+    .cr-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--bg-alt);
+      border-radius: var(--rad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .cr-meta {}
+
+    .cr-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 2px;
+    }
+
+    .cr-val {
+      font-size: 0.84rem;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+    footer {
+      padding: 32px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--rule);
+    }
+
+    footer .ft-left {
+      font-size: 0.78rem;
+      color: var(--ink-3);
+    }
+
+    footer .ft-right {
+      font-size: 0.78rem;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: #22c55e;
+      border-radius: 50%;
+    }
+
+    /* ── ANIMATIONS ─────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 860px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      .nav-inner {
+        padding: 0 24px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 60px 0;
+      }
+
+      .hero-card {
+        max-width: 300px;
+      }
+
+      .proj {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .proj-aside {
+        padding-top: 0;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .edu-row {
+        grid-template-columns: 90px 1fr;
+        gap: 20px;
+      }
+
+      .ach-cols {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-name">Priyanshu Sharma</div>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-grid">
+
+        <div class="hero-text">
+          <div class="hero-eyebrow">Python Backend · Machine Learning · AI Integration</div>
+          <h1>Building backends<br />that power <em>intelligent</em><br />applications.</h1>
+          <p class="hero-bio">
+            I'm a Computer Science student at Manav Rachna University specialising in Python backend development —
+            Flask, FastAPI, Django — and the integration of machine learning and AI into production systems. I build
+            things that work at scale and solve real problems.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn-solid">View My Work</a>
+            <a href="mailto:sharmapriyanshu7723@gmail.com" class="btn-ghost">Get in Touch</a>
+            <a href="https://linkedin.com/in/priyanshu-sharma-2a88b82b2" target="_blank" class="btn-ghost">LinkedIn
+              ↗</a>
+            <a href="https://github.com/empty-brainer" target="_blank" class="btn-ghost">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="hero-card">
+            <img class="avatar-img" src="pfp.jpeg" alt="Priyanshu Sharma" />
+            <div class="hero-card-body">
+              <div class="hcb-name">Priyanshu Sharma</div>
+              <div class="hcb-role">B.Tech CSE · Manav Rachna University</div>
+              <div class="hcb-stats">
+                <div class="hcb-stat">
+                  <div class="hcb-stat-num">8.77</div>
+                  <div class="hcb-stat-label">CGPA</div>
+                </div>
+                <div class="hcb-stat">
+                  <div class="hcb-stat-num">6×</div>
+                  <div class="hcb-stat-label">Hackathon wins</div>
+                </div>
+                <div class="hcb-stat">
+                  <div class="hcb-stat-num">1700+</div>
+                  <div class="hcb-stat-label">LeetCode rating</div>
+                </div>
+                <div class="hcb-stat">
+                  <div class="hcb-stat-num">Top 5%</div>
+                  <div class="hcb-stat-label">Dean's List</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div>
+          <div class="sec-label">Selected Work</div>
+          <h2>Projects</h2>
+        </div>
+      </div>
+
+      <div class="projects-list">
+
+        <!-- ParikshYantra -->
+        <div class="proj reveal">
+          <div class="proj-main">
+            <div class="proj-num">01</div>
+            <div class="proj-title">ParikshYantra</div>
+            <p class="proj-desc">
+              An AI-powered exam evaluation platform for institutions — handling the full pipeline from handwritten
+              answer sheet ingestion to semantic LLM-based grading.
+            </p>
+            <ul class="proj-points">
+              <li>Gemini API for OCR digitization and semantic answer evaluation with hand-crafted prompt engineering
+              </li>
+              <li>Two-pass evaluation system with configurable leniency rules — partial credit, code syntax tolerance,
+                mark generosity defaults</li>
+              <li>FastAPI endpoints designed for 100 concurrent requests per minute for bulk sheet processing</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">Gemini API</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">OCR</span>
+              <span class="tag">Prompt Engineering</span>
+            </div>
+          </div>
+          <div class="proj-aside">
+            <div class="proj-highlight">
+              <div class="proj-aside-label">Key Achievement</div>
+              <p>Two-pass evaluation with explicit/implicit Gemini context caching — improving consistency and reducing
+                cost on bulk evaluations.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Microblog -->
+        <div class="proj reveal">
+          <div class="proj-main">
+            <div class="proj-num">02</div>
+            <div class="proj-title">Microblog</div>
+            <p class="proj-desc">
+              A full-stack blogging platform demonstrating production-ready Flask architecture — authentication, social
+              features, and a role-based admin panel.
+            </p>
+            <ul class="proj-points">
+              <li>JWT-based password reset and transactional email notifications via Flask-Mail</li>
+              <li>Follower system, paginated post feeds, and profile management</li>
+              <li>Flask Blueprints with application factory pattern for modular, maintainable structure</li>
+              <li>Role-based admin panel for managing users, posts, and activity logs</li>
+              <li>Full-text search via Elasticsearch, abstracted behind a service interface so the backend can be
+                swapped for another search engine without touching application code</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Flask</span>
+              <span class="tag">SQLAlchemy</span>
+              <span class="tag">Jinja2</span>
+              <span class="tag">JWT</span>
+              <span class="tag">Flask-Mail</span>
+              <span class="tag">Elasticsearch</span>
+            </div>
+          </div>
+          <div class="proj-aside">
+            <div class="proj-highlight">
+              <div class="proj-aside-label">Design Decision</div>
+              <p>Search is abstracted behind a clean interface — Elasticsearch today, replaceable with any other engine
+                without changes to the application layer.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- StudyBuddy -->
+        <div class="proj reveal">
+          <div class="proj-main">
+            <div class="proj-num">03</div>
+            <div class="proj-title">StudyBuddy</div>
+            <p class="proj-desc">
+              A Discord-style real-time study room platform where users create topic-based rooms, join discussions, and
+              manage conversations — built with Django's MVT architecture.
+            </p>
+            <ul class="proj-points">
+              <li>Full user authentication — register, login, logout — and profile management</li>
+              <li>Room CRUD with Django ORM; template-based rendering with URL routing</li>
+              <li>Modular Django app structure with built-in admin panel for content management</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Django</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">Django Templates</span>
+            </div>
+          </div>
+          <div class="proj-aside">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div>
+          <div class="sec-label">Capabilities</div>
+          <h2>Technical Skills</h2>
+        </div>
+      </div>
+      <div class="skills-grid reveal">
+        <div class="skill-cell">
+          <div class="skill-cell-label">Languages</div>
+          <div class="skill-list">
+            <div class="skill-item">Python</div>
+            <div class="skill-item">SQL</div>
+            <div class="skill-item">JavaScript</div>
+            <div class="skill-item">HTML &amp; CSS</div>
+          </div>
+        </div>
+        <div class="skill-cell">
+          <div class="skill-cell-label">Frameworks</div>
+          <div class="skill-list">
+            <div class="skill-item">Flask</div>
+            <div class="skill-item">FastAPI</div>
+            <div class="skill-item">Django</div>
+            <div class="skill-item">scikit-learn · pandas · NumPy</div>
+          </div>
+        </div>
+        <div class="skill-cell">
+          <div class="skill-cell-label">Databases</div>
+          <div class="skill-list">
+            <div class="skill-item">PostgreSQL</div>
+            <div class="skill-item">MySQL</div>
+            <div class="skill-item">SQLite</div>
+            <div class="skill-item">Firebase</div>
+          </div>
+        </div>
+        <div class="skill-cell">
+          <div class="skill-cell-label">AI / ML</div>
+          <div class="skill-list">
+            <div class="skill-item">LLM Integration</div>
+            <div class="skill-item">Prompt Engineering</div>
+            <div class="skill-item">Gemini API</div>
+            <div class="skill-item">Model Training &amp; Evaluation</div>
+          </div>
+        </div>
+        <div class="skill-cell">
+          <div class="skill-cell-label">Tools &amp; Platforms</div>
+          <div class="skill-list">
+            <div class="skill-item">Git · GitHub</div>
+            <div class="skill-item">Linux</div>
+            <div class="skill-item">VS Code · Jupyter</div>
+            <div class="skill-item">Google Colab · Anaconda</div>
+          </div>
+        </div>
+        <div class="skill-cell">
+          <div class="skill-cell-label">CS Fundamentals</div>
+          <div class="skill-list">
+            <div class="skill-item">Data Structures &amp; Algorithms</div>
+            <div class="skill-item">Object-Oriented Programming</div>
+            <div class="skill-item">Computer Networks · OS</div>
+            <div class="skill-item">Database Management</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="section">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div>
+          <div class="sec-label">Background</div>
+          <h2>Education</h2>
+        </div>
+      </div>
+      <div class="edu-list reveal">
+        <div class="edu-row">
+          <div class="edu-year">Aug 2023 — Jul 2027</div>
+          <div>
+            <div class="edu-school">Manav Rachna University</div>
+            <div class="edu-degree">B.Tech in Computer Science &amp; Engineering · Haryana, India</div>
+            <span class="edu-badge">CGPA 8.77 / 10.0</span>&nbsp;
+            <span class="edu-badge" style="margin-top:6px; display:inline-flex;">Dean's List — Top 5%</span>
+          </div>
+        </div>
+        <div class="edu-row">
+          <div class="edu-year">2022</div>
+          <div>
+            <div class="edu-school">D.A.V Public School</div>
+            <div class="edu-degree">Class XII · CBSE · Haryana, India</div>
+            <span class="edu-badge">78.4%</span>
+          </div>
+        </div>
+        <div class="edu-row">
+          <div class="edu-year">2020</div>
+          <div>
+            <div class="edu-school">D.A.V Public School</div>
+            <div class="edu-degree">Class X · CBSE · Haryana, India</div>
+            <span class="edu-badge">92.4%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements" class="section">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div>
+          <div class="sec-label">Recognition</div>
+          <h2>Achievements &amp; Certifications</h2>
+        </div>
+      </div>
+      <div class="ach-cols reveal">
+        <div>
+          <div class="ach-group-label">Hackathons &amp; Competitions</div>
+          <div class="ach-item">
+            <div class="ach-medal">🥇</div>
+            <div class="ach-text"><strong>1st Place — Hackindia Spark 3</strong></div>
+          </div>
+          <div class="ach-item">
+            <div class="ach-medal">🥇</div>
+            <div class="ach-text"><strong>1st Place — HackitUp 1.0</strong></div>
+          </div>
+          <div class="ach-item">
+            <div class="ach-medal">🥇</div>
+            <div class="ach-text"><strong>1st Place — Startup Pitch Competition</strong></div>
+          </div>
+          <div class="ach-item">
+            <div class="ach-medal">🥇</div>
+            <div class="ach-text"><strong>1st Place — Ideathon, Mission Malamaal</strong> · BVEST 12: Greenovate</div>
+          </div>
+          <div class="ach-item">
+            <div class="ach-medal">🥈</div>
+            <div class="ach-text"><strong>2nd Place — 6th Technovation Hackathon 2025</strong> · Sharda University</div>
+          </div>
+          <div class="ach-item">
+            <div class="ach-medal">🥉</div>
+            <div class="ach-text"><strong>3rd Place — Tectivista 2.0</strong> · Echleon Institute of Technology</div>
+          </div>
+          <div class="ach-item">
+            <div class="ach-medal">🏆</div>
+            <div class="ach-text"><strong>Top 10 of 2,000 teams</strong> — National Level Hackathon, HackIndia</div>
+          </div>
+        </div>
+        <div>
+          <div class="ach-group-label">Academic &amp; Certifications</div>
+          <div class="ach-item">
+            <div class="ach-medal">★</div>
+            <div class="ach-text"><strong>Dean's List</strong> — Top 5% of department for consistent academic excellence
+            </div>
+          </div>
+          <div class="ach-item">
+            <div class="ach-medal">⌨</div>
+            <div class="ach-text"><strong>LeetCode — 1700+ Rating</strong> · Ranked in Top 15% of programmers globally
+            </div>
+          </div>
+          <div class="ach-item">
+            <div class="ach-medal">📄</div>
+            <div class="ach-text"><strong>Design Thinking – A Primer (NPTEL)</strong> · Top 1%</div>
+          </div>
+          <div class="ach-item">
+            <div class="ach-medal">📄</div>
+            <div class="ach-text"><strong>Joy of Computing using Python (NPTEL)</strong> · Top 1%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-left reveal">
+          <div class="sec-label" style="margin-bottom:8px;">Get in Touch</div>
+          <h2 style="margin-bottom:18px;">Open to opportunities.</h2>
+          <p>
+            I'm looking for backend engineering and ML/AI roles — Python, Flask, FastAPI, Django — ideally at companies
+            building AI-powered or data-intensive products. Strong preference for teams where backend work is close to
+            the model layer.
+          </p>
+          <a href="mailto:sharmapriyanshu7723@gmail.com" class="btn-solid">Send an Email</a>
+        </div>
+        <div class="contact-right reveal">
+          <a href="mailto:sharmapriyanshu7723@gmail.com" class="contact-row">
+            <div class="cr-icon">✉</div>
+            <div class="cr-meta">
+              <div class="cr-label">Email</div>
+              <div class="cr-val">sharmapriyanshu7723@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/priyanshu-sharma-2a88b82b2" target="_blank" class="contact-row">
+            <div class="cr-icon">in</div>
+            <div class="cr-meta">
+              <div class="cr-label">LinkedIn</div>
+              <div class="cr-val">priyanshu-sharma-2a88b82b2</div>
+            </div>
+          </a>
+          <a href="https://github.com/empty-brainer" target="_blank" class="contact-row">
+            <div class="cr-icon">⌥</div>
+            <div class="cr-meta">
+              <div class="cr-label">GitHub</div>
+              <div class="cr-val">github.com/empty-brainer</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+      <div class="ft-left">Priyanshu Sharma · B.Tech CSE · Manav Rachna University</div>
+      <div class="ft-right">
+        <div class="status-dot"></div>
+        Open to work · Haryana, India
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => io.observe(el));
+  </script>
+
+</body>
+
+</html>
