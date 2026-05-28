@@ -2,7 +2,7 @@
  
 Personal portfolio website built with HTML, CSS, and JavaScript — no frameworks, no build tools, fully static.
  
-**Live at:** `https://empty-brainer.github.io/`
+**Live at:** `https://empty-brainer.github.io/portfolio/`
  
 ## Stack
  
